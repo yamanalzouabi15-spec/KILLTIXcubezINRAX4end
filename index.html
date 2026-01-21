@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Zombie Parkour Cubes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Zombie Parkour Cubes</h1>
+
+<!-- SPRÅKVAL -->
+<div id="languageSelector">
+  <button class="langBtn" data-lang="ar">ARAB</button>
+  <button class="langBtn" data-lang="sv">SV</button>
+  <button class="langBtn" data-lang="en">EN</button>
+</div>
+
+
+<!-- HUD -->
+<div id="hud">
+  <div id="hearts"></div>
+  <div id="gold">Gula cuber: <span id="goldAmount">0</span></div>
+</div>
+
+
+
+
+<!-- SPEL + SHOP LAYOUT -->
+<div id="layout">
+
+  <!-- VÄNSTER: SPELET -->
+  <div id="leftSide">
+    <div id="gameWrapper">
+      <canvas id="game" width="900" height="500"></canvas>
+
+      <div id="menu">
+        <button id="playBtn">Starta / Kör igen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HÖGER: SHOP -->
+  <div id="rightSide">
+    <h2>Shop</h2>
+    <p>Gula cuber: <span id="shopGoldAmount">0</span></p>
+
+    <div class="shop-item">
+      <h3>Blått svärd</h3>
+      <p id="blueSwordDesc">Gör mer skada på zombizar.</p>
+      <p>Kostnad: <strong>100</strong></p>
+      <button id="buyBlueSwordBtn">Köp blått svärd</button>
+    </div>
+
+    <div class="shop-item">
+      <h3>Röd cube</h3>
+      <p id="redCubeDesc">Ger flyg + osynlighet i några sekunder.</p>
+      <p>Kostnad: <strong>1000</strong></p>
+      <button id="buyRedCubeBtn">Köp röd cube</button>
+    </div>
+
+    <div class="shop-item">
+      <h3>Vit cube</h3>
+      <p id="whiteCubeDesc">Dödar 10 zombizar automatiskt var 60 sekunder.</p>
+      <p>Kostnad: <strong>30</strong></p>
+      <button id="buyWhiteCubeBtn">Köp vit cube</button>
+    </div>
+
+    <button id="openShopBtn">Öppna full shop</button>
+  </div>
+
+</div>
+
+<p id="controls">
+  Styrning: W A S D | Attack: F | Öppna shop: E | Klara banan: döda 20 zombizar
+</p>
+
+<script src="game.js"></script>
+
+
+<script>
+  // Uppdatera gul cubes i HUD från JS
+  function updateGoldHUD(amount) {
+    document.getElementById("goldAmount").innerText = amount;
+    document.getElementById("shopGoldAmount").innerText = amount;
+    localStorage.setItem("gold", amount); // Spara för shoppen
+  }
+
+  
+  // När spelaren trycker E öppna shop.html
+  window.addEventListener("keydown", e => {
+    if (e.key.toLowerCase() === "e") {
+      window.location.href = "shop.html";
+    }
+  });
+
+  // Start-knapp
+  document.getElementById("playBtn").addEventListener("click", () => {
+    if (typeof resetGame === "function") resetGame();
+  });
+</script>
+
+<audio id="bgMusic" src="Programering audio.mp3" autoplay loop></audio>
+
+
+</body>
+</html>
+
+
